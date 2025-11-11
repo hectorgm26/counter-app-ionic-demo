@@ -1,27 +1,20 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.center-content {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.big-font {
+    font-size: 35vw; /* Coge un 35% del viewport de la pantalla */
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
+/* Ionic diferencia estilos Android e Ios con md y ios, pero md se usa en Android y en web (la propiedad aplica a ambos), asi que se puede hacer un truco para aplicar solo en Android */
+/* Usando :host-context(.plt-android) y luego en global.scss se define .plt-android solo para android */
+ion-header.md, ion-header.ios {
+    margin-top: 25px;
 }
 
-#container a {
-  text-decoration: none;
+ion-footer.md, ion-footer.ios {
+    margin-bottom: 25px;
 }
